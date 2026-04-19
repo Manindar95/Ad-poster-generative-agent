@@ -1,0 +1,313 @@
+{
+  "_comment": "product_key must match the filename in assets/products/ (without extension). thai_label is optional.",
+  "products": {
+    "chicken_skin": {
+      "display_name": "Chicken Skin",
+      "thai_label": "",
+      "image": "chicken_skin.png",
+      "default_unit": "KG",
+      "template": "regular"
+    },
+    "fresh_chicken_thighs": {
+      "display_name": "Fresh Chicken Thighs",
+      "thai_label": "",
+      "image": "fresh_chicken_thighs.png",
+      "default_unit": "KG",
+      "template": "regular"
+    },
+    "chicken_gizzards_450g": {
+      "display_name": "Chicken Gizzards 450G",
+      "thai_label": "",
+      "image": "chicken_gizzards_450g.png",
+      "default_unit": "pack",
+      "template": "regular"
+    },
+    "chicken_feet": {
+      "display_name": "Chicken Feet\npaa ng manok",
+      "thai_label": "",
+      "image": "chicken_feet.png",
+      "default_unit": "KG",
+      "template": "regular"
+    },
+    "zeina_frozen_chicken_1kg": {
+      "display_name": "Zeina Frozen Chicken 1KG",
+      "thai_label": "",
+      "image": "zeina_frozen_chicken_1kg.png",
+      "default_unit": "pack",
+      "template": "regular"
+    },
+    "chicken_liver_450g": {
+      "display_name": "Chicken Liver 450g",
+      "thai_label": "",
+      "image": "chicken_liver_450g.png",
+      "default_unit": "One pack",
+      "template": "regular"
+    },
+    "spam_classic_pork_340g": {
+      "display_name": "SPAM Classic\nPork 340g",
+      "thai_label": "",
+      "image": "spam_classic_pork_340g.png",
+      "default_unit": "Tin",
+      "template": "regular"
+    },
+    "maling_lucheon_meat_397g": {
+      "display_name": "MaLing Lucheon\nMeat 397g",
+      "thai_label": "",
+      "image": "maling_lucheon_meat_397g.png",
+      "default_unit": "Tin",
+      "template": "regular"
+    },
+    "argentina_liver_spread": {
+      "display_name": "Argentina Liver\nSpread",
+      "thai_label": "",
+      "image": "argentina_liver_spread.png",
+      "default_unit": "Tin",
+      "template": "regular"
+    },
+    "pechai": {
+      "display_name": "Pechai",
+      "thai_label": "",
+      "image": "pechai.png",
+      "default_unit": "bunch",
+      "template": "vegetables"
+    },
+    "drumstick_leaves": {
+      "display_name": "Drumstick leaves",
+      "thai_label": "",
+      "image": "drumstick_leaves.png",
+      "default_unit": "bunch",
+      "template": "vegetables"
+    },
+    "chilli_leaves": {
+      "display_name": "Chilli leaves",
+      "thai_label": "",
+      "image": "chilli_leaves.png",
+      "default_unit": "bunch",
+      "template": "vegetables"
+    },
+    "kang_kong": {
+      "display_name": "Kang Kong",
+      "thai_label": "",
+      "image": "kang_kong.png",
+      "default_unit": "bunch",
+      "template": "vegetables"
+    },
+    "spring_onion": {
+      "display_name": "Spring Onion",
+      "thai_label": "",
+      "image": "spring_onion.png",
+      "default_unit": "bunch",
+      "template": "vegetables"
+    },
+    "mint_leaves": {
+      "display_name": "Mint Leaves",
+      "thai_label": "",
+      "image": "mint_leaves.png",
+      "default_unit": "bunch",
+      "template": "vegetables"
+    },
+    "romain_lettuce": {
+      "display_name": "Romain Lettuce",
+      "thai_label": "",
+      "image": "romain_lettuce.png",
+      "default_unit": "KG",
+      "template": "vegetables"
+    },
+    "lemon_grass": {
+      "display_name": "Lemon Grass",
+      "thai_label": "",
+      "image": "lemon_grass.png",
+      "default_unit": "PC",
+      "template": "vegetables"
+    },
+    "parsley": {
+      "display_name": "Parsley",
+      "thai_label": "",
+      "image": "parsley.png",
+      "default_unit": "bunch",
+      "template": "vegetables"
+    },
+    "celery": {
+      "display_name": "Celery",
+      "thai_label": "",
+      "image": "celery.png",
+      "default_unit": "bunch",
+      "template": "vegetables"
+    },
+    "palak": {
+      "display_name": "Palak",
+      "thai_label": "",
+      "image": "palak.png",
+      "default_unit": "bunch",
+      "template": "vegetables"
+    },
+    "alugbati": {
+      "display_name": "Alugbati",
+      "thai_label": "",
+      "image": "alugbati.png",
+      "default_unit": "bunch",
+      "template": "vegetables"
+    },
+    "pata_feet": {
+      "display_name": "PATA - Feet",
+      "thai_label": "ขาหมู",
+      "image": "pata_feet.png",
+      "default_unit": "KG",
+      "template": "pork"
+    },
+    "buto_buto_spareribs": {
+      "display_name": "Buto Buto - Spareribs",
+      "thai_label": "ซี่โครงหมู",
+      "image": "buto_buto_spareribs.png",
+      "default_unit": "KG",
+      "template": "pork"
+    },
+    "tiyan_belly_ukraine": {
+      "display_name": "Tiyan - Belly Ukraine",
+      "thai_label": "หมูสามชั้นฮอลแลนด์",
+      "image": "tiyan_belly_ukraine.png",
+      "default_unit": "KG",
+      "template": "pork"
+    },
+    "tiyan_belly_holland": {
+      "display_name": "Tiyan - Belly Holland",
+      "thai_label": "หมูสามชั้นฮอลแลนด์",
+      "image": "tiyan_belly_holland.png",
+      "default_unit": "KG",
+      "template": "pork"
+    },
+    "dugo_blood": {
+      "display_name": "Dugo - Blood",
+      "thai_label": "เลือดหมู",
+      "image": "dugo_blood.png",
+      "default_unit": "KG",
+      "template": "pork"
+    },
+    "tiyan_stomach": {
+      "display_name": "Tiyan - Stomach",
+      "thai_label": "กระเพาะหมู",
+      "image": "tiyan_stomach.png",
+      "default_unit": "KG",
+      "template": "pork"
+    },
+    "liver_atay": {
+      "display_name": "Liver - Atay",
+      "thai_label": "ตับหมู",
+      "image": "liver_atay.png",
+      "default_unit": "KG",
+      "template": "pork"
+    },
+    "ribs_louisestyle": {
+      "display_name": "Ribs Louisestyle",
+      "thai_label": "ซี่โครงหมูสไตล์หลุยส์",
+      "image": "ribs_louisestyle.png",
+      "default_unit": "KG",
+      "template": "pork"
+    },
+    "pork_chops": {
+      "display_name": "Pork Chops",
+      "thai_label": "หมูสามชั้นก้อน",
+      "image": "pork_chops.png",
+      "default_unit": "KG",
+      "template": "pork"
+    },
+    "pork_leg_cube": {
+      "display_name": "Pork Leg Cube",
+      "thai_label": "ขาหมูก้อน",
+      "image": "pork_leg_cube.png",
+      "default_unit": "KG",
+      "template": "pork"
+    },
+    "pork_belly_slab": {
+      "display_name": "Pork Belly Slab",
+      "thai_label": "แผ่นหมูสามชั้น",
+      "image": "pork_belly-slab.png",
+      "default_unit": "KG",
+      "template": "pork"
+    },
+    "baboy_sangyupsal": {
+      "display_name": "Baboy Sangyupsal",
+      "thai_label": "หมูซังยอบซัล",
+      "image": "baboy_sangyupsal.png",
+      "default_unit": "KG",
+      "template": "pork"
+    },
+    "baboy_loin_boneless": {
+      "display_name": "Baboy Loin Boneless",
+      "thai_label": "เนื้อซโครงหมูไม่มีกระดูก",
+      "image": "baboy_loin_boneless.png",
+      "default_unit": "KG",
+      "template": "pork"
+    },
+    "baboy_leimbo_cut": {
+      "display_name": "Baboy Leimbo Cut",
+      "thai_label": "เลียมโปหมูตัด",
+      "image": "baboy_leimbo_cut.png",
+      "default_unit": "KG",
+      "template": "pork"
+    },
+    "pork_lechon_belly": {
+      "display_name": "Baboy Lechon\nBelly",
+      "thai_label": "หมูสามชั้นเลชอน",
+      "image": "pork_lechon_belly.png",
+      "default_unit": "KG",
+      "template": "pork"
+    },
+    "pork_kidney": {
+      "display_name": "Pork Kidney",
+      "thai_label": "ไตหมู",
+      "image": "pork_kidney.png",
+      "default_unit": "KG",
+      "template": "pork"
+    },
+    "pork_ears": {
+      "display_name": "Baboy Ears",
+      "thai_label": "หูเด็กน้อย",
+      "image": "pork_ears.png",
+      "default_unit": "KG",
+      "template": "pork"
+    },
+    "frozen_chicken_gizzard_450g": {
+      "display_name": "Frozen Chicken\nGizzard 450G",
+      "thai_label": "",
+      "image": "frozen_chicken_gizzard_450g.png",
+      "default_unit": "pack",
+      "template": "regular"
+    },
+    "pork_belly_holland": {
+      "display_name": "Tiyan - Belly\nHolland",
+      "thai_label": "หมูสามชั้นฮอลแลนด์",
+      "image": "pork_belly_holland.png",
+      "default_unit": "KG",
+      "template": "pork"
+    },
+    "pork_belly_ukraine": {
+      "display_name": "Tiyan - Belly\nUkraine",
+      "thai_label": "หมูสามชั้นฮอลแลนด์",
+      "image": "pork_belly_ukraine.png",
+      "default_unit": "KG",
+      "template": "pork"
+    },
+    "fatless_tocino": {
+      "display_name": "Fatless Tocino",
+      "thai_label": "",
+      "image": "fatless_tocino.png",
+      "default_unit": "pack",
+      "template": "regular"
+    },
+    "skinless_longaniza": {
+      "display_name": "Skinless\nLonganiza",
+      "thai_label": "",
+      "image": "skinless_longaniza.png",
+      "default_unit": "pack",
+      "template": "regular"
+    },
+    "pork_pata_feet": {
+      "display_name": "Pork Pata\nFeet",
+      "thai_label": "ขาหมู",
+      "image": "pork_pata_feet.png",
+      "default_unit": "KG",
+      "template": "pork"
+    }
+  }
+}

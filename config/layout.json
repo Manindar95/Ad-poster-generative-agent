@@ -1,0 +1,103 @@
+{
+  "templates": {
+    "regular": {
+      "file": "regular.png",
+      "poster_size": [1080, 1192],
+      "columns": 3,
+      "body_region": {
+        "x": 10,
+        "y": 157,
+        "width": 1060,
+        "height": 880
+      },
+      "cell": {
+        "image_height": 145,
+        "padding": 8,
+        "name_font_size": 23,
+        "name_color": "#1a1a1a",
+        "before_price_font_size": 17,
+        "before_price_color": "#555555",
+        "before_price_bg": "#FFFF00",
+        "price_font_size": 38,
+        "price_color": "#CC0000",
+        "unit_font_size": 17,
+        "unit_color": "#CC0000"
+      }
+    },
+    "vegetables": {
+      "file": "regular.png",
+      "poster_size": [1080, 1192],
+      "columns": 3,
+      "body_region": {
+        "x": 10,
+        "y": 157,
+        "width": 1060,
+        "height": 880
+      },
+      "cell": {
+        "image_height": 175,
+        "padding": 10,
+        "name_font_size": 24,
+        "name_color": "#1a1a1a",
+        "price_badge": true,
+        "price_badge_color": "#CC0000",
+        "price_font_size": 26,
+        "price_color": "#FFFFFF",
+        "unit_font_size": 16,
+        "unit_color": "#FFFFFF"
+      }
+    },
+    "pork": {
+      "file": "pork.png",
+      "poster_size": [1080, 1192],
+      "columns": 4,
+      "body_region": {
+        "x": 10,
+        "y": 157,
+        "width": 1060,
+        "height": 880
+      },
+      "cell": {
+        "image_height": 148,
+        "padding": 10,
+        "thai_label_font_size": 16,
+        "thai_label_color": "#CC0000",
+        "name_font_size": 20,
+        "name_color": "#1a1a1a",
+        "before_price_font_size": 16,
+        "before_price_color": "#555555",
+        "before_price_bg": "#FFFF00",
+        "price_font_size": 34,
+        "price_color": "#CC0000",
+        "unit_font_size": 16,
+        "unit_color": "#CC0000"
+      }
+    },
+    "special_offers": {
+      "file": "special_offers.png",
+      "poster_size": [1080, 1192],
+      "columns": 2,
+      "body_region": {
+        "x": 30,
+        "y": 260,
+        "width": 1020,
+        "height": 787
+      },
+      "cell": {
+        "image_height": 210,
+        "padding": 15,
+        "thai_label_font_size": 20,
+        "thai_label_color": "#CC0000",
+        "name_font_size": 30,
+        "name_color": "#1a1a1a",
+        "before_price_font_size": 21,
+        "before_price_color": "#555555",
+        "before_price_bg": "#FFFF00",
+        "price_font_size": 50,
+        "price_color": "#CC0000",
+        "unit_font_size": 21,
+        "unit_color": "#CC0000"
+      }
+    }
+  }
+}

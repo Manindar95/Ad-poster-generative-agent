@@ -1,0 +1,16 @@
+[Unit]
+Description=KSK Poster Bot
+After=network.target
+
+[Service]
+# Change User and WorkingDirectory to match your server paths
+User=www-data
+WorkingDirectory=/home/ksk/ksk-poster-agent
+ExecStart=/home/ksk/ksk-poster-agent/venv/bin/python main.py
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
