@@ -148,7 +148,7 @@ async def poster_cmd(ctx: commands.Context, *, body: str = ""):
 
         from generator.poster_generator import generate_poster
         try:
-            output_paths = await asyncio.get_event_loop().run_in_executor(
+            output_paths, overflow_warning = await asyncio.get_event_loop().run_in_executor(
                 None, generate_poster, template_type, entries
             )
         except Exception as e:
@@ -156,10 +156,12 @@ async def poster_cmd(ctx: commands.Context, *, body: str = ""):
             await ctx.send(f"**Generation error:** {e}")
             return
 
+        # Phase 4: warn about overflow/pagination before sending images
+        if overflow_warning:
+            await ctx.send(f"> {overflow_warning}")
+
         pages = len(output_paths)
         label = f"`{template_type}` · {len(entries)} product(s)"
-        if pages > 1:
-            label += f" · auto-split into {pages} pages"
 
         for i, path in enumerate(output_paths):
             page_label = f"{label} (page {i + 1}/{pages})" if pages > 1 else label

@@ -4,7 +4,6 @@ from PIL import ImageFont, ImageDraw
 
 FONTS_DIR = Path(__file__).parent.parent / "assets" / "fonts"
 
-# Checked in priority order: assets/fonts/ first, then common Linux/Mac/Win paths.
 _BOLD_CANDIDATES = [
     str(FONTS_DIR / "bold.ttf"),
     str(FONTS_DIR / "Montserrat-Bold.ttf"),
@@ -13,7 +12,6 @@ _BOLD_CANDIDATES = [
     "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
     "/usr/share/fonts/truetype/ubuntu/Ubuntu-Bold.ttf",
     "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",
-    "/System/Library/Fonts/Helvetica.ttc",
     "C:/Windows/Fonts/arialbd.ttf",
 ]
 _REGULAR_CANDIDATES = [
@@ -27,10 +25,8 @@ _REGULAR_CANDIDATES = [
     "C:/Windows/Fonts/arial.ttf",
 ]
 
-# Cache resolved paths so we only scan once
 _bold_path: str | None = next((p for p in _BOLD_CANDIDATES if os.path.exists(p)), None)
 _regular_path: str | None = next((p for p in _REGULAR_CANDIDATES if os.path.exists(p)), None)
-
 _font_cache: dict[tuple, ImageFont.FreeTypeFont] = {}
 
 
@@ -39,7 +35,6 @@ def get_font(size: int, bold: bool = True) -> ImageFont.FreeTypeFont:
     if key in _font_cache:
         return _font_cache[key]
     path = _bold_path if bold else _regular_path
-    font: ImageFont.FreeTypeFont
     if path:
         try:
             font = ImageFont.truetype(path, size)
@@ -76,6 +71,15 @@ def draw_multiline_centered(draw: ImageDraw.ImageDraw, text: str, cx: int, y: in
     return y
 
 
+def draw_separator(draw: ImageDraw.ImageDraw, cx: int, y: int,
+                   cell_width: int, config: dict) -> int:
+    """Thin horizontal rule between product name and price section."""
+    color = config.get("separator_color", "#DDDDDD")
+    half = (cell_width - 40) // 2
+    draw.line([(cx - half, y + 4), (cx + half, y + 4)], fill=color, width=1)
+    return y + 10
+
+
 def draw_before_price(draw: ImageDraw.ImageDraw, before_price: str, unit: str,
                        cx: int, y: int, config: dict) -> int:
     """
@@ -103,19 +107,30 @@ def draw_before_price(draw: ImageDraw.ImageDraw, before_price: str, unit: str,
     mid = y + py + th // 2
     draw.line([(cx - tw // 2, mid), (cx + tw // 2, mid)], fill=color, width=2)
 
-    return ry + rh + 6
+    return ry + rh + 4
 
 
 def draw_current_price(draw: ImageDraw.ImageDraw, price: str, unit: str,
                         cx: int, y: int, config: dict) -> int:
     """
-    Draws:  BD <price> / <unit>
-    'BD ' and '/ unit' are smaller; the price number is large bold.
-    Returns y below the price line.
+    Draws the BD price line with optional background box.
+
+    Plain mode (price_box: false):
+        BD 0.600 / KG  — large red text, no background
+
+    Box mode (price_box: true):
+        ┌─────────────────────┐  ← red box
+        │ BD  0.600  / KG     │  ← white text
+        └─────────────────────┘
+
+    Returns y below the price area.
     """
     price_sz = config.get("price_font_size", 46)
     unit_sz = config.get("unit_font_size", 20)
-    color = config.get("price_color", "#CC0000")
+    use_box = config.get("price_box", False)
+
+    text_color = "#FFFFFF" if use_box else config.get("price_color", "#CC0000")
+    box_color = config.get("price_color", "#CC0000")
 
     bd_font = get_font(int(price_sz * 0.55), bold=True)
     price_font = get_font(price_sz, bold=True)
@@ -124,23 +139,36 @@ def draw_current_price(draw: ImageDraw.ImageDraw, price: str, unit: str,
     bd_w, bd_h = text_size(draw, "BD ", bd_font)
     p_w, p_h = text_size(draw, price, price_font)
     u_w, u_h = text_size(draw, f" / {unit}", unit_font)
-
     total_w = bd_w + p_w + u_w
-    start_x = cx - total_w // 2
 
-    # Bottom-align all three pieces
-    base_y = y + p_h
-    draw.text((start_x, base_y - bd_h), "BD ", font=bd_font, fill=color)
-    draw.text((start_x + bd_w, y), price, font=price_font, fill=color)
-    draw.text((start_x + bd_w + p_w, base_y - u_h), f" / {unit}", font=unit_font, fill=color)
+    if use_box:
+        px, py = 14, 6
+        box_w = total_w + px * 2
+        box_h = p_h + py * 2
+        bx = cx - box_w // 2
+        by = y
+        draw.rectangle([bx, by, bx + box_w, by + box_h], fill=box_color)
 
-    return y + p_h + 8
+        # Bottom-align inside box
+        base_y = by + py + p_h
+        start_x = bx + px
+        draw.text((start_x, base_y - bd_h), "BD ", font=bd_font, fill=text_color)
+        draw.text((start_x + bd_w, by + py), price, font=price_font, fill=text_color)
+        draw.text((start_x + bd_w + p_w, base_y - u_h), f" / {unit}", font=unit_font, fill=text_color)
+        return by + box_h + 8
+    else:
+        start_x = cx - total_w // 2
+        base_y = y + p_h
+        draw.text((start_x, base_y - bd_h), "BD ", font=bd_font, fill=text_color)
+        draw.text((start_x + bd_w, y), price, font=price_font, fill=text_color)
+        draw.text((start_x + bd_w + p_w, base_y - u_h), f" / {unit}", font=unit_font, fill=text_color)
+        return y + p_h + 8
 
 
 def draw_price_badge(draw: ImageDraw.ImageDraw, price: str, unit: str,
                       right_x: int, bottom_y: int, config: dict) -> None:
     """
-    Red badge (used in vegetables template) anchored to bottom-right of the image area.
+    Red badge (vegetables template) anchored to bottom-right of the image area.
     """
     font_size = config.get("price_font_size", 30)
     bg = config.get("price_badge_color", "#CC0000")

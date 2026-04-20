@@ -3,10 +3,12 @@ import uuid
 from pathlib import Path
 from PIL import Image, ImageDraw
 
-from generator.layout_engine import calculate_cells, paginate, Cell
+from generator.layout_engine import calculate_cells, paginate, Cell, MAX_ROWS
+from generator.cleanup import cleanup_output
 from generator.text_renderer import (
     get_font,
     draw_multiline_centered,
+    draw_separator,
     draw_before_price,
     draw_current_price,
     draw_price_badge,
@@ -109,13 +111,18 @@ def _render_regular_cell(poster: Image.Image, draw: ImageDraw.ImageDraw,
     name_font = get_font(cfg.get("name_font_size", 28), bold=True)
     name_color = cfg.get("name_color", "#1a1a1a")
     text_y = draw_multiline_centered(draw, entry.display_name, cx, text_y, name_font, name_color)
-    text_y += 4
 
-    # 4. Before price (optional strikethrough badge)
+    # 4. Separator line
+    if cfg.get("separator", True):
+        text_y = draw_separator(draw, cx, text_y, cell.width, cfg)
+    else:
+        text_y += 4
+
+    # 5. Before price (optional strikethrough badge)
     if entry.before_price:
         text_y = draw_before_price(draw, entry.before_price, entry.unit, cx, text_y, cfg)
 
-    # 5. Current price
+    # 6. Current price (plain text or boxed, controlled by price_box in layout.json)
     draw_current_price(draw, entry.price, entry.unit, cx, text_y, cfg)
 
 
@@ -167,12 +174,19 @@ _RENDERERS = {
 }
 
 
-def generate_poster(template_type: str, entries: list) -> list[Path]:
+def generate_poster(template_type: str, entries: list) -> tuple[list[Path], str | None]:
     """
-    Generate one PNG per page. Returns a list of output file paths.
-    Each path is in output/ and is deleted by the caller after sending.
+    Generate one PNG per page.
+
+    Returns:
+        (output_paths, overflow_warning)
+        overflow_warning is a non-None string when entries span multiple pages,
+        so the caller (Discord bot) can inform the user before sending.
     """
     OUTPUT_DIR.mkdir(exist_ok=True)
+
+    # Phase 4: auto-cleanup stale files before generating new ones
+    cleanup_output()
 
     cfg = LAYOUT_CONFIG[template_type]
     body = cfg["body_region"]
@@ -180,8 +194,18 @@ def generate_poster(template_type: str, entries: list) -> list[Path]:
     cell_cfg = cfg["cell"]
     poster_size: tuple[int, int] = tuple(cfg["poster_size"])  # type: ignore[assignment]
 
-    renderer = _RENDERERS[template_type]
+    per_page = columns * MAX_ROWS.get(template_type, 4)
     pages = paginate(entries, columns, template_type)
+    overflow_warning: str | None = None
+
+    if len(pages) > 1:
+        overflow_warning = (
+            f"{len(entries)} products exceed the {per_page}-per-page limit for "
+            f"`{template_type}` ({columns} cols x {MAX_ROWS.get(template_type, 4)} rows). "
+            f"Sending as **{len(pages)} separate posters**."
+        )
+
+    renderer = _RENDERERS[template_type]
     output_paths: list[Path] = []
 
     for page_idx, page_entries in enumerate(pages):
@@ -198,4 +222,4 @@ def generate_poster(template_type: str, entries: list) -> list[Path]:
         poster.convert("RGB").save(str(out_path), "PNG", optimize=True)
         output_paths.append(out_path)
 
-    return output_paths
+    return output_paths, overflow_warning
